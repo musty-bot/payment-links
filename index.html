@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Payment Links Directory</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #1a2980, #26d0ce);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto 20px;
+        }
+        
+        .search-container {
+            max-width: 600px;
+            width: 90%;
+            margin-top: 20px;
+        }
+        
+        #searchInput {
+            width: 100%;
+            padding: 15px 20px;
+            border-radius: 50px;
+            border: none;
+            font-size: 1rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        #searchInput:focus {
+            outline: none;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .categories {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 25px;
+        }
+        
+        .category-btn {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .category-btn:hover, .category-btn.active {
+            background: white;
+            color: #1a2980;
+        }
+        
+        main {
+            padding: 40px 0;
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            color: #1a2980;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-title i {
+            color: #26d0ce;
+        }
+        
+        .payment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .payment-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border: 1px solid #eee;
+        }
+        
+        .payment-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .payment-header {
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background-color: #f9f9f9;
+        }
+        
+        .payment-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: white;
+        }
+        
+        .payment-name h3 {
+            font-size: 1.3rem;
+            color: #1a2980;
+        }
+        
+        .payment-name p {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 3px;
+        }
+        
+        .payment-content {
+            padding: 20px;
+        }
+        
+        .payment-region {
+            display: inline-block;
+            background: #f0f7ff;
+            color: #1a2980;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+        
+        .payment-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .payment-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #333;
+            transition: all 0.2s ease;
+            border-left: 4px solid transparent;
+        }
+        
+        .payment-link:hover {
+            background: #e9f7fe;
+            border-left-color: #26d0ce;
+            color: #1a2980;
+        }
+        
+        .payment-link i {
+            color: #26d0ce;
+            width: 20px;
+        }
+        
+        .no-results {
+            text-align: center;
+            padding: 40px;
+            grid-column: 1 / -1;
+            color: #666;
+        }
+        
+        footer {
+            background: #1a2980;
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 40px;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .footer-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: #26d0ce;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: #26d0ce;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .payment-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .header-content {
+                padding: 0 15px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .payment-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-globe-americas"></i>
+                </div>
+                <h1>Global Payment Links</h1>
+                <p class="tagline">A comprehensive directory of payment platforms and services from around the world. Find the right payment solution for your needs.</p>
+                
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="Search for payment methods, countries, or services...">
+                </div>
+                
+                <div class="categories">
+                    <button class="category-btn active" data-category="all">All</button>
+                    <button class="category-btn" data-category="digital">Digital Wallets</button>
+                    <button class="category-btn" data-category="banking">Banking</button>
+                    <button class="category-btn" data-category="cards">Card Processors</button>
+                    <button class="category-btn" data-category="crypto">Cryptocurrency</button>
+                    <button class="category-btn" data-category="region">By Region</button>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <main class="container">
+        <section id="digitalWallets">
+            <h2 class="section-title"><i class="fas fa-mobile-alt"></i> Digital Wallets & Payment Apps</h2>
+            <div class="payment-grid">
+                <!-- Digital wallet cards will be inserted here by JavaScript -->
+            </div>
+        </section>
+        
+        <section id="banking">
+            <h2 class="section-title"><i class="fas fa-university"></i> Banking & Transfer Services</h2>
+            <div class="payment-grid">
+                <!-- Banking cards will be inserted here by JavaScript -->
+            </div>
+        </section>
+        
+        <section id="cardProcessors">
+            <h2 class="section-title"><i class="fas fa-credit-card"></i> Card Processors & Gateways</h2>
+            <div class="payment-grid">
+                <!-- Card processor cards will be inserted here by JavaScript -->
+            </div>
+        </section>
+        
+        <section id="cryptocurrency">
+            <h2 class="section-title"><i class="fas fa-coins"></i> Cryptocurrency Payments</h2>
+            <div class="payment-grid">
+                <!-- Cryptocurrency cards will be inserted here by JavaScript -->
+            </div>
+        </section>
+        
+        <section id="regional">
+            <h2 class="section-title"><i class="fas fa-map-marker-alt"></i> Regional Payment Systems</h2>
+            <div class="payment-grid">
+                <!-- Regional payment cards will be inserted here by JavaScript -->
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About This Directory</h3>
+                    <p>This directory aims to provide a comprehensive list of payment links from around the world. We regularly update the information to ensure accuracy.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#digitalWallets">Digital Wallets</a></li>
+                        <li><a href="#banking">Banking Services</a></li>
+                        <li><a href="#cardProcessors">Card Processors</a></li>
+                        <li><a href="#cryptocurrency">Cryptocurrency</a></li>
+                        <li><a href="#regional">Regional Systems</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Important Note</h3>
+                    <p>Always verify payment links before use. This directory is for informational purposes only. We are not affiliated with any payment service listed here.</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>created by musty</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Payment data
+        const paymentData = {
+            digital: [
+                {
+                    name: "PayPal",
+                    description: "Online payment system",
+                    region: "Worldwide",
+                    iconColor: "#003087",
+                    iconClass: "fab fa-paypal",
+                    links: [
+                        {name: "Website", url: "https://www.paypal.com", icon: "fas fa-globe"},
+                        {name: "Business", url: "https://www.paypal.com/business", icon: "fas fa-briefcase"},
+                        {name: "Send Money", url: "https://www.paypal.com/sendmoney", icon: "fas fa-paper-plane"}
+                    ]
+                },
+                {
+                    name: "Venmo",
+                    description: "Mobile payment service",
+                    region: "United States",
+                    iconColor: "#3D95CE",
+                    iconClass: "fas fa-money-bill-wave",
+                    links: [
+                        {name: "Website", url: "https://venmo.com", icon: "fas fa-globe"},
+                        {name: "Send Payment", url: "https://venmo.com/send", icon: "fas fa-paper-plane"},
+                        {name: "Request Payment", url: "https://venmo.com/request", icon: "fas fa-hand-holding-usd"}
+                    ]
+                },
+                {
+                    name: "Alipay",
+                    description: "Mobile and online payment platform",
+                    region: "China & Worldwide",
+                    iconColor: "#00A1E9",
+                    iconClass: "fas fa-qrcode",
+                    links: [
+                        {name: "Website", url: "https://www.alipay.com", icon: "fas fa-globe"},
+                        {name: "International", url: "https://global.alipay.com", icon: "fas fa-globe-americas"},
+                        {name: "Business", url: "https://b.alipay.com", icon: "fas fa-briefcase"}
+                    ]
+                },
+                {
+                    name: "Google Pay",
+                    description: "Digital wallet platform",
+                    region: "Worldwide",
+                    iconColor: "#4285F4",
+                    iconClass: "fab fa-google",
+                    links: [
+                        {name: "Website", url: "https://pay.google.com", icon: "fas fa-globe"},
+                        {name: "Send Money", url: "https://pay.google.com/send", icon: "fas fa-paper-plane"},
+                        {name: "Business", url: "https://pay.google.com/business", icon: "fas fa-briefcase"}
+                    ]
+                }
+            ],
+            banking: [
+                {
+                    name: "Wise",
+                    description: "International money transfers",
+                    region: "Worldwide",
+                    iconColor: "#9FE870",
+                    iconClass: "fas fa-exchange-alt",
+                    links: [
+                        {name: "Website", url: "https://wise.com", icon: "fas fa-globe"},
+                        {name: "Send Money", url: "https://wise.com/send", icon: "fas fa-paper-plane"},
+                        {name: "Business", url: "https://wise.com/business", icon: "fas fa-briefcase"}
+                    ]
+                },
+                {
+                    name: "Revolut",
+                    description: "Digital banking alternative",
+                    region: "Worldwide",
+                    iconColor: "#000000",
+                    iconClass: "fas fa-piggy-bank",
+                    links: [
+                        {name: "Website", url: "https://www.revolut.com", icon: "fas fa-globe"},
+                        {name: "Personal", url: "https://www.revolut.com/personal", icon: "fas fa-user"},
+                        {name: "Business", url: "https://www.revolut.com/business", icon: "fas fa-briefcase"}
+                    ]
+                },
+                {
+                    name: "Payoneer",
+                    description: "Cross-border payments",
+                    region: "Worldwide",
+                    iconColor: "#FF4800",
+                    iconClass: "fas fa-money-check-alt",
+                    links: [
+                        {name: "Website", url: "https://www.payoneer.com", icon: "fas fa-globe"},
+                        {name: "Freelancers", url: "https://www.payoneer.com/freelancers", icon: "fas fa-laptop-code"},
+                        {name: "Business", url: "https://www.payoneer.com/business", icon: "fas fa-briefcase"}
+                    ]
+                }
+            ],
+            cards: [
+                {
+                    name: "Stripe",
+                    description: "Online payment processing",
+                    region: "Worldwide",
+                    iconColor: "#635BFF",
+                    iconClass: "fas fa-stripe",
+                    links: [
+                        {name: "Website", url: "https://stripe.com", icon: "fas fa-globe"},
+                        {name: "Dashboard", url: "https://dashboard.stripe.com", icon: "fas fa-tachometer-alt"},
+                        {name: "Documentation", url: "https://stripe.com/docs", icon: "fas fa-book"}
+                    ]
+                },
+                {
+                    name: "Square",
+                    description: "Payment and point-of-sale solutions",
+                    region: "Worldwide",
+                    iconColor: "#3E4348",
+                    iconClass: "fas fa-square",
+                    links: [
+                        {name: "Website", url: "https://squareup.com", icon: "fas fa-globe"},
+                        {name: "Online Store", url: "https://squareup.com/online-store", icon: "fas fa-store"},
+                        {name: "POS", url: "https://squareup.com/pos", icon: "fas fa-cash-register"}
+                    ]
+                }
+            ],
+            crypto: [
+                {
+                    name: "Coinbase Commerce",
+                    description: "Cryptocurrency payments",
+                    region: "Worldwide",
+                    iconColor: "#0052FF",
+                    iconClass: "fab fa-bitcoin",
+                    links: [
+                        {name: "Website", url: "https://commerce.coinbase.com", icon: "fas fa-globe"},
+                        {name: "Get Started", url: "https://commerce.coinbase.com/signup", icon: "fas fa-rocket"},
+                        {name: "Documentation", url: "https://commerce.coinbase.com/docs", icon: "fas fa-book"}
+                    ]
+                },
+                {
+                    name: "BitPay",
+                    description: "Bitcoin payment processor",
+                    region: "Worldwide",
+                    iconColor: "#1A3C8C",
+                    iconClass: "fas fa-coins",
+                    links: [
+                        {name: "Website", url: "https://bitpay.com", icon: "fas fa-globe"},
+                        {name: "Merchant", url: "https://bitpay.com/merchant", icon: "fas fa-store"},
+                        {name: "Wallet", url: "https://bitpay.com/wallet", icon: "fas fa-wallet"}
+                    ]
+                }
+            ],
+            region: [
+                {
+                    name: "M-Pesa",
+                    description: "Mobile phone-based money transfer",
+                    region: "Africa",
+                    iconColor: "#FFC72C",
+                    iconClass: "fas fa-mobile-alt",
+                    links: [
+                        {name: "Website", url: "https://www.safaricom.co.ke/m-pesa", icon: "fas fa-globe"},
+                        {name: "Send Money", url: "https://www.safaricom.co.ke/m-pesa/send-money", icon: "fas fa-paper-plane"},
+                        {name: "Business", url: "https://www.safaricom.co.ke/m-pesa/business", icon: "fas fa-briefcase"}
+                    ]
+                },
+                {
+                    name: "Paytm",
+                    description: "Indian digital payment system",
+                    region: "India",
+                    iconColor: "#20336B",
+                    iconClass: "fas fa-rupee-sign",
+                    links: [
+                        {name: "Website", url: "https://paytm.com", icon: "fas fa-globe"},
+                        {name: "Wallet", url: "https://paytm.com/wallet", icon: "fas fa-wallet"},
+                        {name: "Business", url: "https://business.paytm.com", icon: "fas fa-briefcase"}
+                    ]
+                }
+            ]
+        };
+
+        // Function to render payment cards
+        function renderPaymentCards(category, containerId) {
+            const container = document.querySelector(`#${containerId} .payment-grid`);
+            container.innerHTML = '';
+            
+            if (!paymentData[category] || paymentData[category].length === 0) {
+                container.innerHTML = '<div class="no-results"><h3>No payment methods found</h3><p>Try another category or search term</p></div>';
+                return;
+            }
+            
+            paymentData[category].forEach(payment => {
+                const card = document.createElement('div');
+                card.className = 'payment-card';
+                card.setAttribute('data-category', category);
+                card.setAttribute('data-name', payment.name.toLowerCase());
+                card.setAttribute('data-region', payment.region.toLowerCase());
+                
+                let linksHTML = '';
+                payment.links.forEach(link => {
+                    linksHTML += `
+                        <a href="${link.url}" target="_blank" class="payment-link">
+                            <i class="${link.icon}"></i>
+                            <span>${link.name}</span>
+                        </a>
+                    `;
+                });
+                
+                card.innerHTML = `
+                    <div class="payment-header">
+                        <div class="payment-icon" style="background-color: ${payment.iconColor}">
+                            <i class="${payment.iconClass}"></i>
+                        </div>
+                        <div class="payment-name">
+                            <h3>${payment.name}</h3>
+                            <p>${payment.description}</p>
+                        </div>
+                    </div>
+                    <div class="payment-content">
+                        <span class="payment-region">${payment.region}</span>
+                        <div class="payment-links">
+                            ${linksHTML}
+                        </div>
+                    </div>
+                `;
+                
+                container.appendChild(card);
+            });
+        }
+
+        // Initial render
+        document.addEventListener('DOMContentLoaded', function() {
+            renderPaymentCards('digital', 'digitalWallets');
+            renderPaymentCards('banking', 'banking');
+            renderPaymentCards('cards', 'cardProcessors');
+            renderPaymentCards('crypto', 'cryptocurrency');
+            renderPaymentCards('region', 'regional');
+            
+            // Category filter buttons
+            const categoryButtons = document.querySelectorAll('.category-btn');
+            categoryButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Update active button
+                    categoryButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const category = this.getAttribute('data-category');
+                    
+                    // Show/hide sections based on category
+                    const sections = document.querySelectorAll('main section');
+                    
+                    if (category === 'all') {
+                        sections.forEach(section => {
+                            section.style.display = 'block';
+                        });
+                    } else {
+                        sections.forEach(section => {
+                            section.style.display = 'none';
+                        });
+                        
+                        // Show the selected category section
+                        let targetSection;
+                        if (category === 'digital') targetSection = document.getElementById('digitalWallets');
+                        else if (category === 'banking') targetSection = document.getElementById('banking');
+                        else if (category === 'cards') targetSection = document.getElementById('cardProcessors');
+                        else if (category === 'crypto') targetSection = document.getElementById('cryptocurrency');
+                        else if (category === 'region') targetSection = document.getElementById('regional');
+                        
+                        if (targetSection) {
+                            targetSection.style.display = 'block';
+                        }
+                    }
+                });
+            });
+            
+            // Search functionality
+            const searchInput = document.getElementById('searchInput');
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                const allCards = document.querySelectorAll('.payment-card');
+                
+                allCards.forEach(card => {
+                    const name = card.getAttribute('data-name');
+                    const region = card.getAttribute('data-region');
+                    const category = card.getAttribute('data-category');
+                    
+                    if (name.includes(searchTerm) || 
+                        region.includes(searchTerm) || 
+                        category.includes(searchTerm) ||
+                        searchTerm === '') {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+                
+                // Show "no results" message if needed
+                const visibleCards = document.querySelectorAll('.payment-card[style="display: block"]');
+                const paymentGrids = document.querySelectorAll('.payment-grid');
+                
+                paymentGrids.forEach(grid => {
+                    const cardsInGrid = grid.querySelectorAll('.payment-card');
+                    const visibleInGrid = Array.from(cardsInGrid).filter(card => card.style.display === 'block');
+                    
+                    if (visibleInGrid.length === 0 && searchTerm !== '') {
+                        if (!grid.querySelector('.no-results')) {
+                            const noResults = document.createElement('div');
+                            noResults.className = 'no-results';
+                            noResults.innerHTML = '<h3>No payment methods found</h3><p>Try another search term</p>';
+                            grid.appendChild(noResults);
+                        }
+                    } else {
+                        const existingNoResults = grid.querySelector('.no-results');
+                        if (existingNoResults) {
+                            existingNoResults.remove();
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
